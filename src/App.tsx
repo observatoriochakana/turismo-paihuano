@@ -1,4 +1,4 @@
-import { Suspense } from "react";
+import { Suspense, useEffect } from "react";
 import { BrowserRouter, Navigate, Route, Routes, useLocation } from "react-router-dom";
 import { DefaultProviders } from "./components/providers/default.tsx";
 import LocaleWrapper from "./components/providers/locale-wrapper.tsx";
@@ -14,6 +14,14 @@ import RoutePage from "./pages/mi-recorrido/page.tsx";
 import NotFound from "./pages/NotFound.tsx";
 import { useServiceWorker } from "@/hooks/use-service-worker.ts";
 
+function ScrollToTop() {
+  const { pathname, search } = useLocation();
+  useEffect(() => {
+    window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+  }, [pathname, search]);
+  return null;
+}
+
 // Landing params (eg ?ref=) must survive the redirect from "/" to "/es" or "/en".
 function RootRedirect() {
   const location = useLocation();
@@ -25,6 +33,7 @@ export default function App() {
   return (
     <DefaultProviders>
       <BrowserRouter>
+        <ScrollToTop />
         <Suspense fallback={<div></div>}>
           <Routes>
             <Route path="/" element={<RootRedirect />} />
