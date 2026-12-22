@@ -4,7 +4,7 @@ import { Link, useParams } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { useLocalePath } from "@/hooks/use-locale-path.ts";
 import { useIntlLocale, useTerm } from "@/hooks/use-term.ts";
-import { Clock, Eye, PencilLine, Globe, Languages, Mail, MapPin, MessageCircle, Navigation, Phone, Snowflake, Sun, SearchX, Tag, Wallet } from "lucide-react";
+import { Clock, Eye, PencilLine, Globe, Languages, Mail, MapPin, MessageCircle, Navigation, Phone, Snowflake, Sun, SearchX, Tag, Wallet, ChevronLeft, ChevronRight } from "lucide-react";
 import PageBreadcrumbs from "@/components/seo/page-breadcrumbs.tsx";
 import QuickFacts, { type QuickFact } from "@/components/seo/quick-facts.tsx";
 import { lastUpdated } from "@/lib/structured-data.ts";
@@ -85,7 +85,7 @@ export default function BusinessPage() {
   );
   const crumbs = useBusinessSeo(business, unlocked);
 
-  if (business === undefined) {
+    if (business === undefined) {
     return (
       <div className="mx-auto max-w-4xl space-y-4 px-4 py-6">
         <Skeleton className="aspect-[16/10] w-full rounded-2xl" />
@@ -167,21 +167,43 @@ export default function BusinessPage() {
       : []),
   ];
 
+  const currentPhoto = photos[activePhoto] ?? photos[0];
+
   return (
     <div className="mx-auto max-w-4xl px-4 py-6">
       <PageBreadcrumbs crumbs={crumbs} />
 
-      {photos.length > 0 && (
-      <div className="relative overflow-hidden rounded-2xl bg-muted">
+      {currentPhoto && (
+      <div className="relative flex h-[56vh] max-h-[520px] min-h-[260px] w-full items-center justify-center overflow-hidden rounded-2xl bg-black/50">
         <img
-          src={(photos[activePhoto] ?? photos[0]).url}
+          src={currentPhoto.url}
           alt={business.name}
-          className="aspect-[16/10] w-full object-cover"
+          className="h-full w-full object-contain"
         />
-        {(photos[activePhoto] ?? photos[0]).id && (
+        {photos.length > 1 && (
+          <>
+            <button
+              type="button"
+              aria-label="Anterior"
+              onClick={() => setActivePhoto((prev) => (prev - 1 + photos.length) % photos.length)}
+              className="absolute left-3 top-1/2 -translate-y-1/2 cursor-pointer rounded-full bg-black/60 p-2 text-white backdrop-blur-sm transition hover:bg-black/80"
+            >
+              <ChevronLeft className="size-6" />
+            </button>
+            <button
+              type="button"
+              aria-label="Siguiente"
+              onClick={() => setActivePhoto((prev) => (prev + 1) % photos.length)}
+              className="absolute right-3 top-1/2 -translate-y-1/2 cursor-pointer rounded-full bg-black/60 p-2 text-white backdrop-blur-sm transition hover:bg-black/80"
+            >
+              <ChevronRight className="size-6" />
+            </button>
+          </>
+        )}
+        {currentPhoto.id && (
           <LikeButton
             businessId={business._id}
-            target={(photos[activePhoto] ?? photos[0]).id}
+            target={currentPhoto.id}
             className="absolute right-3 top-3"
           />
         )}
