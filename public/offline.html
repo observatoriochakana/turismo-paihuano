@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sin conexión - Ruta Local Paihuano</title>
+    <style>
+      body {
+        font-family: system-ui, sans-serif;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 100vh;
+        margin: 0;
+        background: #faf5ee;
+        color: #3b2a20;
+      }
+      .container {
+        text-align: center;
+        padding: 2rem;
+        max-width: 22rem;
+      }
+      h1 {
+        font-family: Georgia, serif;
+      }
+      button {
+        margin-top: 1rem;
+        padding: 0.75rem 1.5rem;
+        border: 0;
+        border-radius: 999px;
+        background: #c2562b;
+        color: #fff;
+        font-size: 1rem;
+        cursor: pointer;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h1>Sin conexión</h1>
+      <p>Abre la guía una vez con internet para guardarla en tu teléfono y poder usarla sin señal.</p>
+      <button onclick="window.location.reload()">Reintentar</button>
+    </div>
+  </body>
+</html>
