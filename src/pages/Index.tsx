@@ -37,7 +37,6 @@ function FeaturedGrid() {
   const saved = useSavedGuide();
   const catalog = useCatalog();
   const live = useQuery(api.businesses.featuredByCategory, {});
-  // Live list is already ranked by the server. Offline, rank the saved guide the same way.
   const featured = useMemo<(BusinessCardData & { profileViews: number })[]>(
     () => live ?? (saved ? pickFeatured(saved, catalog, (b) => ({ avgRating: b.avgRating, ratingCount: b.ratingCount, views: b.profileViews })) : []),
     [live, saved, catalog],
@@ -52,7 +51,6 @@ function FeaturedGrid() {
         <Skeleton key={i} className="aspect-[4/5] w-full rounded-2xl" />
         )}
       </div>);
-
   }
 
   if (featured.length === 0) {
@@ -63,15 +61,8 @@ function FeaturedGrid() {
             <Store />
           </EmptyMedia>
           <EmptyTitle>{t("home.empty")}</EmptyTitle>
-          
         </EmptyHeader>
-        
-
-
-
-        
       </Empty>);
-
   }
 
   return (
@@ -82,12 +73,10 @@ function FeaturedGrid() {
         initial={{ opacity: 0, y: 16 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: i * 0.06, duration: 0.4, ease: "easeOut" }}>
-        
           <BusinessCard business={b} views={b.profileViews} />
         </motion.div>
       )}
     </div>);
-
 }
 
 function CategoryButtons() {
@@ -111,7 +100,6 @@ function CategoryButtons() {
 
   return (
     <>
-      {/* Auto-fill: the number of categories changes from "Mi panel". */}
       <div className="grid grid-cols-3 gap-2 sm:grid-cols-[repeat(auto-fill,minmax(6.5rem,1fr))]">
         {catalog.map((c) => {
           const isOpen = unlocked || FREE_CATEGORIES.includes(c.slug);
@@ -123,7 +111,6 @@ function CategoryButtons() {
               className={cn(
                 "relative flex min-w-0 flex-col items-center gap-1.5 rounded-xl border bg-card px-2 pb-2.5 pt-4 text-center shadow-sm transition-all hover:-translate-y-0.5 hover:border-primary hover:shadow-md cursor-pointer"
               )}>
-              
               <span className="grid size-9 shrink-0 place-items-center rounded-full bg-accent text-accent-foreground">
                 <CategoryIcon slug={c.slug} className="size-4.5" />
               </span>
@@ -134,22 +121,19 @@ function CategoryButtons() {
                     {t("home.free")}
                   </span>
                 ) : isOpen ? (
-                  <Unlock className="size-3 text-primary" />
+                  <Unlock className="size-3.5 text-emerald-500" />
                 ) : (
-                  <Lock className="size-3" />
+                  <Lock className="size-3.5 text-red-500" />
                 )}
               </span>
             </button>);
-
         })}
       </div>
       <PaywallDialog
         open={paywallOpen}
         onOpenChange={setPaywallOpen}
         onUnlocked={() => pending && navigate(lp(`/categoria/${pending}`))} />
-      
     </>);
-
 }
 
 function SupportBanner() {
@@ -170,7 +154,6 @@ function SupportBanner() {
           size="lg"
           onClick={() => setPaywallOpen(true)}
           className="bg-primary-foreground text-primary hover:bg-primary-foreground/90">
-          
             <Unlock className="size-4" /> {t("support.unlock")}
           </Button>
           <div className="border-t border-primary-foreground/20 pt-3">
@@ -199,13 +182,11 @@ function SupportBanner() {
       <PaywallDialog open={paywallOpen} onOpenChange={setPaywallOpen} />
       <DonationDialog open={donateOpen} onOpenChange={setDonateOpen} />
     </div>);
-
 }
 
 export default function Index() {
   const { t, i18n } = useTranslation();
   const homeTexts = useQuery(api.homeTexts.get);
-  // Admin-edited hero copy; falls back to the built-in text while loading, offline or when blank.
   const lang = (["es", "en", "fr"] as const).find((l) => i18n.language.startsWith(l)) ?? "es";
   const heroTitle = homeTexts?.title[lang] || t("home.title");
   const heroSubtitle = homeTexts?.subtitle[lang] || t("home.subtitle");
@@ -220,7 +201,6 @@ export default function Index() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, ease: "easeOut" }}
             className="flex items-center gap-2 text-sm font-medium uppercase tracking-[0.2em] text-amber-200">
-            
             <MapPinned className="size-4" /> {t("home.eyebrow")}
           </motion.p>
           <motion.h1
@@ -228,7 +208,6 @@ export default function Index() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.1, ease: "easeOut" }}
             className="max-w-2xl pt-3 font-serif text-4xl font-semibold text-balance text-white sm:text-6xl">
-            
             {heroTitle}
           </motion.h1>
           <motion.p
@@ -269,5 +248,4 @@ export default function Index() {
         </div>
       </section>
     </div>);
-
 }

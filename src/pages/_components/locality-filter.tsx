@@ -3,7 +3,7 @@ import { useSelectedLocality } from "@/lib/locality-selection.ts";
 import { useQuery } from "convex/react";
 import { useTranslation } from "react-i18next";
 import { motion } from "motion/react";
-import { Lock, MapPin, Store } from "lucide-react";
+import { Lock, MapPin, Store, Unlock } from "lucide-react";
 import { api } from "@/convex/_generated/api.js";
 import { Skeleton } from "@/components/ui/skeleton.tsx";
 import {
@@ -115,7 +115,7 @@ export default function LocalityFilter() {
     label: string,
     active: boolean,
     onClick: () => void,
-    locked = false,
+    lockState: "none" | "locked" | "unlocked" = "none",
   ) => (
     <button
       key={label}
@@ -130,7 +130,15 @@ export default function LocalityFilter() {
       )}
     >
       {label}
-      {locked && <Lock className="size-3 text-muted-foreground" />}
+      {lockState === "locked" && <Lock className="size-3.5 text-red-500" />}
+      {lockState === "unlocked" && (
+        <Unlock
+          className={cn(
+            "size-3.5",
+            active ? "text-emerald-200" : "text-emerald-500",
+          )}
+        />
+      )}
     </button>
   );
 
@@ -149,7 +157,12 @@ export default function LocalityFilter() {
           setSelected(null),
         )}
         {localities.map((l) =>
-          chip(l, selected === l, () => pick(l), !unlocked),
+          chip(
+            l,
+            selected === l,
+            () => pick(l),
+            unlocked ? "unlocked" : "locked",
+          ),
         )}
       </div>
       {selected && unlocked && <LocalityResults locality={selected} />}
