@@ -174,11 +174,17 @@ export default function BusinessPage() {
       <PageBreadcrumbs crumbs={crumbs} />
 
       {currentPhoto && (
-      <div className="relative flex h-[56vh] max-h-[520px] min-h-[260px] w-full items-center justify-center overflow-hidden rounded-2xl bg-black/50">
+      <div className="relative flex h-[56vh] max-h-[520px] min-h-[260px] w-full items-center justify-center overflow-hidden rounded-2xl bg-muted">
+        <img
+          src={currentPhoto.url}
+          alt=""
+          aria-hidden="true"
+          className="absolute inset-0 h-full w-full scale-110 object-cover opacity-45 blur-xl"
+        />
         <img
           src={currentPhoto.url}
           alt={business.name}
-          className="h-full w-full object-contain"
+          className="relative z-10 h-full w-full object-contain"
         />
         {photos.length > 1 && (
           <>
@@ -186,7 +192,7 @@ export default function BusinessPage() {
               type="button"
               aria-label="Anterior"
               onClick={() => setActivePhoto((prev) => (prev - 1 + photos.length) % photos.length)}
-              className="absolute left-3 top-1/2 -translate-y-1/2 cursor-pointer rounded-full bg-black/60 p-2 text-white backdrop-blur-sm transition hover:bg-black/80"
+              className="absolute left-3 top-1/2 z-20 -translate-y-1/2 cursor-pointer rounded-full bg-black/60 p-2 text-white backdrop-blur-sm transition hover:bg-black/80"
             >
               <ChevronLeft className="size-6" />
             </button>
@@ -194,7 +200,7 @@ export default function BusinessPage() {
               type="button"
               aria-label="Siguiente"
               onClick={() => setActivePhoto((prev) => (prev + 1) % photos.length)}
-              className="absolute right-3 top-1/2 -translate-y-1/2 cursor-pointer rounded-full bg-black/60 p-2 text-white backdrop-blur-sm transition hover:bg-black/80"
+              className="absolute right-3 top-1/2 z-20 -translate-y-1/2 cursor-pointer rounded-full bg-black/60 p-2 text-white backdrop-blur-sm transition hover:bg-black/80"
             >
               <ChevronRight className="size-6" />
             </button>
@@ -204,11 +210,12 @@ export default function BusinessPage() {
           <LikeButton
             businessId={business._id}
             target={currentPhoto.id}
-            className="absolute right-3 top-3"
+            className="absolute right-3 top-3 z-20"
           />
         )}
       </div>
       )}
+
       {photos.length > 1 && (
       <div className="grid grid-cols-3 gap-2 pt-2">
         {photos.map(({ url, id: photoId }, i) => (
